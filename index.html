@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Леонід — незалежний розробник · AI, веб і автоматизація</title>
+  <meta name="description" content="Портфоліо незалежного розробника: веб-продукти, AI-автоматизації та CRM на базі n8n. cryptotop.chat, LeadFlow Pro та інші проєкти." />
+  <meta property="og:title" content="Leonid — independent developer" />
+  <meta property="og:description" content="Web products, AI automations and CRM: cryptotop.chat, LeadFlow Pro." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@600;700;800&family=Golos+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-display: 'Onest', 'Inter', sans-serif;
+      --font-body: 'Golos Text', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2.1rem, 1.3rem + 2.6vw, 3.4rem);
+
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+      --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+      --radius-xl: 1rem; --radius-2xl: 1.5rem;
+
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content: 1120px;
+
+      --bg: #f6f4ef;
+      --surface: #fdfcf9;
+      --surface-2: #f0ece4;
+      --border: #e2ddd2;
+      --text: #1b1915;
+      --text-muted: #6c675d;
+      --text-faint: #a39d90;
+      --accent: #c24e1c;
+      --accent-hover: #a13e12;
+      --on-accent: #fff8f2;
+
+      --shadow-sm: 0 1px 2px rgba(40, 34, 26, 0.06);
+      --shadow-md: 0 8px 24px rgba(40, 34, 26, 0.08);
+      --shadow-lg: 0 18px 48px rgba(40, 34, 26, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #14130f;
+      --surface: #1b1a15;
+      --surface-2: #232119;
+      --border: #2c291f;
+      --text: #ece9e1;
+      --text-muted: #a29c8d;
+      --text-faint: #6c675a;
+      --accent: #ef8a4e;
+      --accent-hover: #ffa369;
+      --on-accent: #24150a;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 18px 48px rgba(0,0,0,0.5);
+    }
+
+    html {
+      -webkit-text-size-adjust: none; text-size-adjust: none;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--space-16);
+    }
+
+    body {
+      min-height: 100dvh;
+      line-height: 1.6;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    h1, h2, h3, h4 { text-wrap: balance; line-height: 1.12; font-family: var(--font-display); }
+    p, li { text-wrap: pretty; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    button { cursor: pointer; background: none; border: none; color: inherit; font: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+    ::selection { background: color-mix(in oklab, var(--accent) 24%, transparent); }
+
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in oklab, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+    }
+    .header--scrolled { border-bottom-color: var(--border); }
+    .header__inner {
+      max-width: var(--content); margin-inline: auto;
+      padding: var(--space-4) var(--space-6);
+      display: flex; align-items: center; gap: var(--space-4);
+    }
+    .brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-weight: 700; }
+    .brand__mark { width: 28px; height: 28px; }
+    .brand__name { font-size: var(--text-base); letter-spacing: -0.01em; }
+    .nav { display: flex; gap: var(--space-5); margin-left: auto; }
+    .nav__link { font-size: var(--text-sm); color: var(--text-muted); font-weight: 500; }
+    .nav__link:hover { color: var(--text); }
+
+    .controls { display: flex; align-items: center; gap: var(--space-2); }
+    .lang { display: flex; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .lang__btn {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      padding: var(--space-1) var(--space-3); color: var(--text-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+    .lang__btn--active { background: var(--accent); color: var(--on-accent); }
+    .theme-toggle {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
+
+    .hero { padding-block: clamp(var(--space-16), 9vw, var(--space-24)); }
+    .hero__inner { max-width: var(--content); margin-inline: auto; padding-inline: var(--space-6); }
+    .hero__eyebrow {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: var(--space-5);
+    }
+    .hero__title { font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.02em; max-width: 16ch; }
+    .hero__lead { max-width: 58ch; margin-top: var(--space-6); color: var(--text-muted); font-size: var(--text-lg); }
+    .hero__actions { display: flex; gap: var(--space-4); margin-top: var(--space-8); flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      font-size: var(--text-sm); font-weight: 500;
+      padding: var(--space-3) var(--space-6);
+      border-radius: var(--radius-md); border: 1px solid var(--border);
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .btn--primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .section { padding-block: clamp(var(--space-12), 6vw, var(--space-20)); }
+    .section--offset { background: var(--surface); }
+    .section__inner { max-width: var(--content); margin-inline: auto; padding-inline: var(--space-6); }
+    .section__head { margin-bottom: var(--space-10); }
+    .section__title { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.01em; }
+    .section__sub { color: var(--text-muted); margin-top: var(--space-2); max-width: 60ch; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-6); }
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+    .card__top { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+    .card__mark {
+      display: grid; place-items: center;
+      width: 44px; height: 44px; flex: none;
+      border-radius: var(--radius-lg);
+      background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+      color: var(--accent);
+      font-family: var(--font-display); font-weight: 800; font-size: var(--text-base);
+    }
+    .card__status {
+      margin-left: auto;
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .card__status--live { color: #2e7d32; border-color: currentColor; }
+    [data-theme="dark"] .card__status--live { color: #8bc48a; }
+    .card__name { font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; }
+    .card__role { color: var(--accent); font-size: var(--text-sm); font-weight: 500; margin-top: var(--space-1); }
+    .card__desc { color: var(--text-muted); margin-top: var(--space-4); font-size: var(--text-base); }
+    .card__highlights { margin-top: var(--space-5); display: grid; gap: var(--space-2); }
+    .card__highlight { display: flex; gap: var(--space-2); color: var(--text-muted); font-size: var(--text-sm); }
+    .card__highlight::before { content: "→"; color: var(--accent); flex: none; }
+    .card__stack { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+    .tag {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .card__links { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--border); }
+    .card__link { font-size: var(--text-sm); font-weight: 500; color: var(--accent); display: inline-flex; align-items: center; gap: var(--space-1); }
+    .card__link:hover { color: var(--accent-hover); }
+
+    .repo-list { list-style: none; display: grid; gap: var(--space-2); }
+    .repo-list li {
+      display: flex; align-items: center; gap: var(--space-3);
+      padding: var(--space-4) var(--space-5);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .repo-list .name { font-family: var(--font-mono); font-size: var(--text-sm); }
+    .repo-list .desc { color: var(--text-muted); font-size: var(--text-sm); }
+    .repo-list a { margin-left: auto; color: var(--accent); font-size: var(--text-sm); }
+    .repo-list a:hover { color: var(--accent-hover); }
+
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .chips li {
+      font-family: var(--font-mono); font-size: var(--text-sm);
+      padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--border); border-radius: var(--radius-full);
+      background: var(--surface);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .chips li:hover { border-color: var(--accent); color: var(--accent); }
+
+    .footer { padding-block: clamp(var(--space-16), 9vw, var(--space-24)); border-top: 1px solid var(--border); }
+    .footer__inner { max-width: var(--content); margin-inline: auto; padding-inline: var(--space-6); text-align: center; }
+    .footer__title { font-size: var(--text-xl); font-weight: 700; }
+    .footer__lead { color: var(--text-muted); margin-top: var(--space-3); }
+    .footer__links { display: flex; gap: var(--space-4); justify-content: center; margin-top: var(--space-8); flex-wrap: wrap; }
+    .footer__meta { color: var(--text-faint); font-size: var(--text-xs); margin-top: var(--space-10); }
+
+    @media (max-width: 640px) {
+      .nav { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .repo-list li { flex-wrap: wrap; }
+      .repo-list a { margin-left: 0; width: 100%; }
+      .header__inner { gap: var(--space-3); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="header__inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M6 8h20M6 8v16M26 8l-7 8 7 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="8" r="2.4" fill="var(--accent)"/>
+          <circle cx="26" cy="8" r="2.4" fill="currentColor"/>
+          <circle cx="26" cy="24" r="2.4" fill="currentColor"/>
+        </svg>
+        <span class="brand__name">Leonid</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav__link" href="#work" data-i18n="nav.work">Проєкти</a>
+        <a class="nav__link" href="#components" data-i18n="nav.components">Компоненти</a>
+        <a class="nav__link" href="#skills" data-i18n="nav.skills">Навички</a>
+        <a class="nav__link" href="#contact" data-i18n="nav.contact">Контакт</a>
+      </nav>
+      <div class="controls">
+        <div class="lang" data-lang-toggle>
+          <button class="lang__btn lang__btn--active" data-lang="uk">УКР</button>
+          <button class="lang__btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__inner">
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">Леонід — незалежний розробник · Київ</p>
+        <h1 class="hero__title" data-i18n="hero.title">Будую AI-продукти та автоматизації</h1>
+        <p class="hero__lead" data-i18n="hero.lead">
+          Створюю веб-продукти, CRM і конвеєри автоматизації: від багатомовних сайтів із SEO
+          до AI-генерації контенту та робочих процесів на n8n. Перший проєкт — це самостійно
+          зібраний продукт, який пройшов шлях від ідеї до живого деплою і автономної роботи.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work" data-i18n="hero.cta1">Дивитися проєкти</a>
+          <a class="btn btn--ghost" href="#contact" data-i18n="hero.cta2">Звʼязатися</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section__inner">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="projects.title">Проєкти</h2>
+          <p class="section__sub" data-i18n="projects.sub">Повноцінні продукти, доведені до живої роботи.</p>
+        </div>
+        <div class="cards" data-cards="projects"></div>
+      </div>
+    </section>
+
+    <section class="section section--offset" id="components">
+      <div class="section__inner">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="components.title">AI-компоненти та автоматизації</h2>
+          <p class="section__sub" data-i18n="components.sub">Окремі конвеєри й воркфлоу, які живлять продукти даними та контентом.</p>
+        </div>
+        <div class="cards" data-cards="components"></div>
+      </div>
+    </section>
+
+    <section class="section" id="other">
+      <div class="section__inner">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="other.title">Ще на GitHub</h2>
+        </div>
+        <ul class="repo-list" id="other-repos"></ul>
+      </div>
+    </section>
+
+    <section class="section section--offset" id="skills">
+      <div class="section__inner">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="skills.title">Навички</h2>
+        </div>
+        <ul class="chips" id="skills-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <h2 class="footer__title" data-i18n="footer.title">Давайте зʼясуємо, чи я вам підходжу</h2>
+      <p class="footer__lead" data-i18n="footer.lead">Відкритий до проєктів і цікавих задач.</p>
+      <div class="footer__links" id="contact-links"></div>
+      <p class="footer__meta">© <span id="year"></span> Leonid · <span data-i18n="footer.meta">Зібрано власноруч</span></p>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       ПОРТФОЛІО — дані (двомовні: uk / en)
+       =====================================================================
+       Щоб додати проєкт, додай об'єкт із блоками `uk` та `en` у масив.
+       Поля блоку: name, role, desc, highlights[], links[].
+       Спільні поля: stack[], status ('live'|'private'|'internal').
+       ===================================================================== */
+
+    const I18N = {
+      uk: {
+        brand_note: "",
+        'nav.work': 'Проєкти', 'nav.components': 'Компоненти', 'nav.skills': 'Навички', 'nav.contact': 'Контакт',
+        'hero.eyebrow': 'Леонід — незалежний розробник · Київ',
+        'hero.title': 'Будую AI-продукти та автоматизації',
+        'hero.lead': 'Створюю веб-продукти, CRM і конвеєри автоматизації: від багатомовних сайтів із SEO до AI-генерації контенту та робочих процесів на n8n. Перший проєкт — це самостійно зібраний продукт, який пройшов шлях від ідеї до живого деплою і автономної роботи.',
+        'hero.cta1': 'Дивитися проєкти', 'hero.cta2': 'Звʼязатися',
+        'projects.title': 'Проєкти', 'projects.sub': 'Повноцінні продукти, доведені до живої роботи.',
+        'components.title': 'AI-компоненти та автоматизації', 'components.sub': 'Окремі конвеєри й воркфлоу, які живлять продукти даними та контентом.',
+        'other.title': 'Ще на GitHub',
+        'skills.title': 'Навички',
+        'footer.title': 'Давайте зʼясуємо, чи я вам підходжу', 'footer.lead': 'Відкритий до проєктів і цікавих задач.', 'footer.meta': 'Зібрано власноруч',
+        status: { live: 'live', private: 'приватний', internal: 'компонент' },
+        docTitle: 'Леонід — незалежний розробник · AI, веб і автоматизація',
+      },
+      en: {
+        brand_note: "",
+        'nav.work': 'Projects', 'nav.components': 'Components', 'nav.skills': 'Skills', 'nav.contact': 'Contact',
+        'hero.eyebrow': 'Leonid — independent developer · Kyiv',
+        'hero.title': 'I build AI products and automations',
+        'hero.lead': 'I create web products, CRMs and automation pipelines: from multilingual SEO sites to AI content generation and n8n workflows. My first project is a product I built end-to-end — from idea to a live, autonomous deployment.',
+        'hero.cta1': 'View projects', 'hero.cta2': 'Get in touch',
+        'projects.title': 'Projects', 'projects.sub': 'Full products, built and shipped.',
+        'components.title': 'AI components & automations', 'components.sub': 'Pipelines and workflows that feed products with data and content.',
+        'other.title': 'More on GitHub',
+        'skills.title': 'Skills',
+        'footer.title': "Let's see if I'm a good fit", 'footer.lead': 'Open to projects and interesting challenges.', 'footer.meta': 'Built by hand',
+        status: { live: 'live', private: 'private', internal: 'component' },
+        docTitle: 'Leonid — independent developer · AI, web & automation',
+      },
+    };
+
+    const PROJECTS = [
+      {
+        uk: {
+          name: "cryptotop.chat",
+          role: "Порівняння криптобірж з AI-аналітикою",
+          desc: "Мультимовний сайт для порівняння криптовалютних бірж: рейтинги з прозорою методологією, афіліат-партнерство, AI-новини і сповіщення про великі перекази в мережі. Перший самостійно зібраний продукт — від ідеї до живого деплою.",
+          highlights: [
+            "4 локалі (укр/англ/польс/нім) з канонічними URL і hreflang",
+            "Автономна генерація AI-новин (4 RSS-джерела → Claude → 4 мови) без n8n",
+            "Email-дайджест через власний серверний планувальник",
+            "Реальні on-chain дані великих переказів (mempool.space) замість фейкових",
+            "SEO + GA4, афіліат-монетизація, юридичне розкриття й методологія",
+          ],
+          links: [
+            { label: "Живий сайт ↗", href: "https://cryptotop.chat" },
+            { label: "Код на GitHub ↗", href: "https://github.com/leonidlasarev19430508-bot/mycrypto-site" },
+          ],
+        },
+        en: {
+          name: "cryptotop.chat",
+          role: "Crypto exchange comparison with AI analytics",
+          desc: "A multilingual site for comparing crypto exchanges: rankings with a transparent methodology, affiliate partnerships, AI news and on-chain large-transfer alerts. My first independently built product — from idea to live deployment.",
+          highlights: [
+            "4 locales (uk/en/pl/de) with canonical URLs and hreflang",
+            "Autonomous AI news generation (4 RSS feeds → Claude → 4 languages) without n8n",
+            "Email digest via a custom server-side scheduler",
+            "Real on-chain large-transfer data (mempool.space) instead of fake signals",
+            "SEO + GA4, affiliate monetization, legal disclosure and methodology",
+          ],
+          links: [
+            { label: "Live site ↗", href: "https://cryptotop.chat" },
+            { label: "Code on GitHub ↗", href: "https://github.com/leonidlasarev19430508-bot/mycrypto-site" },
+          ],
+        },
+        stack: ["Next.js", "TypeScript", "PostgreSQL", "Claude API", "Tailwind", "Railway"],
+        status: "live",
+      },
+      {
+        uk: {
+          name: "LeadFlow Pro",
+          role: "CRM та автоматизація продажів (n8n + PostgreSQL)",
+          desc: "CRM-система для автоматизації роботи з лідами: веб-дашборд і лендінг для захоплення лідів плюс набір n8n-воркфлоу поверх PostgreSQL — усе упаковано в Docker із PowerShell-інсталятором для розгортання «під ключ».",
+          highlights: [
+            "Веб-дашборд CRM (метрики, таблиця лідів) і лендінг із формою захоплення",
+            "7 n8n-воркфлоу: ліди, Follow-up Engine, Knowledge Engine, статистика, сповіщення",
+            "Docker Compose пакування (PostgreSQL 16 + n8n) з PowerShell-інсталятором",
+            "Telegram-сповіщення й інтеграція з зовнішньою CRM через webhook",
+          ],
+          links: [
+            { label: "Комерційна пропозиція (PDF) ↗", pdf: true },
+          ],
+        },
+        en: {
+          name: "LeadFlow Pro",
+          role: "CRM and sales automation (n8n + PostgreSQL)",
+          desc: "A CRM for lead-handling automation: a web dashboard and lead-capture landing page, plus a set of n8n workflows on PostgreSQL — packaged in Docker with a PowerShell installer for turnkey deployment.",
+          highlights: [
+            "CRM web dashboard (metrics, lead table) and lead-capture landing page",
+            "7 n8n workflows: leads, Follow-up Engine, Knowledge Engine, stats, alerts",
+            "Docker Compose packaging (PostgreSQL 16 + n8n) with a PowerShell installer",
+            "Telegram notifications and external-CRM integration via webhook",
+          ],
+          links: [
+            { label: "Commercial proposal (PDF) ↗", pdf: true },
+          ],
+        },
+        stack: ["n8n", "PostgreSQL", "Docker", "Web Frontend", "PowerShell", "Telegram API"],
+        status: "private",
+      },
+    ];
+
+    const COMPONENTS = [
+      {
+        uk: {
+          name: "AI News Engine",
+          role: "Автогенерація новин: RSS → Claude → 4 мови",
+          desc: "Конвеєр, що збирає RSS із чотирьох крипто-медіа, генерує через Claude 4-мовні короткі огляди, повні статті та SEO-метадані й зберігає в базу. Замінив зовнішній n8n-воркфлоу на автономний серверний код.",
+          highlights: [
+            "4 джерела: CoinTelegraph, CoinDesk, CryptoSlate, Decrypt",
+            "4-мовний контент + SEO-мета-описи",
+            "Дедуплікація та 6-годинний серверний цикл",
+          ],
+          links: [],
+        },
+        en: {
+          name: "AI News Engine",
+          role: "Auto news generation: RSS → Claude → 4 languages",
+          desc: "A pipeline that pulls RSS from four crypto outlets, uses Claude to generate 4-language summaries, full articles and SEO metadata, and stores them in a database. Replaced an external n8n workflow with autonomous server-side code.",
+          highlights: [
+            "4 sources: CoinTelegraph, CoinDesk, CryptoSlate, Decrypt",
+            "4-language content + SEO meta descriptions",
+            "Deduplication and a 6-hour server cycle",
+          ],
+          links: [],
+        },
+        stack: ["Next.js", "TypeScript", "Claude", "PostgreSQL", "RSS"],
+        status: "internal",
+      },
+      {
+        uk: {
+          name: "AI-генератор рілсів",
+          role: "Автоматичний конвеєр коротких відео для Instagram",
+          desc: "Наскрізний AI-конвеєр: Claude пише сценарій, ElevenLabs озвучує, Pexels дає відеоряд, Creatomate рендерить вертикальний ролик — і він автоматично публікується в Instagram через офіційний Graph API. Керується з n8n, дані — у Supabase.",
+          highlights: [
+            "Сценарій → озвучка → відеоряд → рендер 1080×1920 → автопублікація",
+            "Запуск за кроном 3 рази на день без ручного втручання",
+            "Автопублікація в Instagram через офіційний Graph API",
+            "Supabase як сховище сценаріїв і статусів рендеру",
+          ],
+          links: [],
+        },
+        en: {
+          name: "AI Reels Generator",
+          role: "Automated short-video pipeline for Instagram",
+          desc: "An end-to-end AI pipeline: Claude writes the script, ElevenLabs voices it, Pexels supplies the footage, Creatomate renders a vertical clip — then it auto-publishes to Instagram via the official Graph API. Orchestrated in n8n, with data in Supabase.",
+          highlights: [
+            "Script → voiceover → footage → 1080×1920 render → auto-publish",
+            "Runs on a cron 3× a day with no manual work",
+            "Auto-publishes to Instagram via the official Graph API",
+            "Supabase stores scripts and render statuses",
+          ],
+          links: [],
+        },
+        stack: ["n8n", "Claude", "ElevenLabs", "Creatomate", "Pexels", "Instagram API", "Supabase"],
+        status: "internal",
+      },
+      {
+        uk: {
+          name: "Автоматичний контент-маркетинг",
+          role: "Щоденні AI-пости з ілюстраціями",
+          desc: "Автоматика, що щоранку генерує тематичний пост, малює до нього ілюстрацію та публікує його в канал — без участі людини.",
+          highlights: [
+            "Розклад щоранку о 08:30",
+            "AI пише пост і сам малює ілюстрацію",
+            "Автопублікація в канал",
+          ],
+          links: [],
+        },
+        en: {
+          name: "Automated content marketing",
+          role: "Daily AI posts with illustrations",
+          desc: "An automation that generates a themed post every morning, draws an illustration for it, and publishes it to a channel — with no human involvement.",
+          highlights: [
+            "Runs every morning at 08:30",
+            "AI writes the post and draws the illustration",
+            "Auto-publishes to a channel",
+          ],
+          links: [],
+        },
+        stack: ["n8n", "Claude", "AI illustrations"],
+        status: "internal",
+      },
+    ];
+
+    const OTHER_REPOS = [
+      { name: "mycrypto-site", uk: "Кодова база cryptotop.chat", en: "Codebase of cryptotop.chat", href: "https://github.com/leonidlasarev19430508-bot/mycrypto-site" },
+      { name: "mankivka-budylnyk-bot", uk: "Новинний будильник для громади: щодня публікує загальноукраїнські новини, окремий розділ «Звіти від Мадяра», новини громади, погоду й курси валют.", en: "A daily news alarm clock for the community: publishes national Ukrainian news, a dedicated “Reports from Madyar” section, local community news, plus weather and currency rates.", href: "https://github.com/leonidlasarev19430508-bot/mankivka-budylnyk-bot" },
+    ];
+
+    const SKILLS = [
+      "Next.js", "React", "TypeScript", "JavaScript", "Python",
+      "PostgreSQL", "n8n", "Claude API", "REST APIs", "Git & GitHub",
+      "Docker", "Railway", "SEO / hreflang", "Automation", "Prompting",
+    ];
+
+    const CONTACT = [
+      { label: "Email", value: "automation.studio.ua@gmail.com", href: "https://mail.google.com/mail/?view=cm&fs=1&to=automation.studio.ua@gmail.com" },
+      { label: "Telegram", value: "@confide_ai_bot", href: "https://t.me/confide_ai_bot" },
+      { label: "GitHub", value: "leonidlasarev19430508-bot", href: "https://github.com/leonidlasarev19430508-bot" },
+      { label_uk: "Сайт", label_en: "Website", value: "cryptotop.chat", href: "https://cryptotop.chat" },
+    ];
+
+    let LANG = 'uk';
+
+    const PDF_FILE = { uk: 'leadflow-proposal-uk.pdf', en: 'leadflow-proposal-en.pdf' };
+
+    function el(tag, className, text) {
+      const n = document.createElement(tag);
+      if (className) n.className = className;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+
+    function renderCards(items, container) {
+      container.innerHTML = "";
+      items.forEach((item) => {
+        const L = item[LANG];
+        const card = el("article", "card");
+        const top = el("div", "card__top");
+        top.append(el("div", "card__mark", L.name.charAt(0).toUpperCase()));
+        top.append(el("span", "card__status card__status--" + item.status, I18N[LANG].status[item.status] || ""));
+        card.append(top, el("h3", "card__name", L.name), el("p", "card__role", L.role), el("p", "card__desc", L.desc));
+
+        const hl = el("div", "card__highlights");
+        (L.highlights || []).forEach((h) => hl.append(el("div", "card__highlight", h)));
+        card.append(hl);
+
+        const stack = el("div", "card__stack");
+        (item.stack || []).forEach((s) => stack.append(el("span", "tag", s)));
+        card.append(stack);
+
+        if (L.links && L.links.length) {
+          const links = el("div", "card__links");
+          L.links.forEach((l) => {
+            const a = el("a", "card__link", l.label);
+            a.href = l.pdf ? PDF_FILE[LANG] : l.href;
+            a.target = "_blank"; a.rel = "noopener noreferrer";
+            links.append(a);
+          });
+          card.append(links);
+        }
+        container.append(card);
+      });
+    }
+
+    function renderRepos(container) {
+      container.innerHTML = "";
+      OTHER_REPOS.forEach((r) => {
+        const li = el("li");
+        li.append(el("span", "name", r.name));
+        const desc = r[LANG];
+        if (desc) li.append(el("span", "desc", desc));
+        const a = el("a", "", "↗");
+        a.href = r.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+        li.append(a);
+        container.append(li);
+      });
+    }
+
+    function applyStaticI18n() {
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const key = node.getAttribute("data-i18n");
+        const val = I18N[LANG][key];
+        if (val !== undefined) node.innerHTML = val;
+      });
+      document.title = I18N[LANG].docTitle;
+      document.documentElement.lang = LANG;
+      document.querySelectorAll("[data-lang]").forEach((b) => {
+        b.classList.toggle("lang__btn--active", b.getAttribute("data-lang") === LANG);
+      });
+    }
+
+    function render() {
+      renderCards(PROJECTS, document.querySelector('[data-cards="projects"]'));
+      renderCards(COMPONENTS, document.querySelector('[data-cards="components"]'));
+      renderRepos(document.getElementById("other-repos"));
+      document.getElementById("skills-list").innerHTML = "";
+      SKILLS.forEach((s) => document.getElementById("skills-list").appendChild(el("li", "", s)));
+      document.getElementById("contact-links").innerHTML = "";
+      CONTACT.forEach((c) => {
+        const label = LANG === 'uk' ? (c.label || c.label_uk) : (c.label || c.label_en);
+        const a = el("a", "btn", c.value ? label + ' · ' + c.value : label);
+        a.href = c.href;
+        if (!c.href.startsWith("mailto")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        document.getElementById("contact-links").appendChild(a);
+      });
+      applyStaticI18n();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      document.querySelectorAll("[data-lang]").forEach((b) => {
+        b.addEventListener("click", () => {
+          LANG = b.getAttribute("data-lang");
+          render();
+        });
+      });
+
+      const toggle = document.querySelector("[data-theme-toggle]");
+      const root = document.documentElement;
+      let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      root.setAttribute("data-theme", theme);
+      toggle.addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", theme);
+      });
+
+      const header = document.querySelector("[data-header]");
+      const onScroll = () => header.classList.toggle("header--scrolled", window.scrollY > 8);
+      onScroll();
+      addEventListener("scroll", onScroll, { passive: true });
+
+      render();
+    });
+  </script>
+</body>
+</html>
